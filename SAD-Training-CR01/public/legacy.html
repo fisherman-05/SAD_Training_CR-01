@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>歷史訓練紀錄補登｜員工教育訓練紀錄系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <!-- UI-11 legacy completions before go-live (HR only, CR-01) -->
+  <main>
+    <h1>歷史訓練紀錄補登</h1>
+    <div id="msg" class="msg" hidden></div>
+    <div class="hint" id="rule"></div>
+    <form id="legacy-form" class="panel">
+      <h2>新增補登紀錄</h2>
+      <div class="row">
+        <label>員工<select name="employee_id"></select></label>
+        <label>課程<select name="course_id"></select></label>
+        <label>完成日期<input name="completed_on" type="date"></label>
+      </div>
+      <div class="row">
+        <label>依據說明<textarea name="evidence" maxlength="100" placeholder="例如：2026 年 3 月紙本簽到表，管理部檔案櫃 A-12"></textarea></label>
+        <button type="submit">儲存</button>
+        <button type="button" class="secondary" id="reset">清除</button>
+      </div>
+    </form>
+    <table>
+      <thead>
+        <tr><th>員工編號</th><th>姓名</th><th>課程</th><th>完成日期</th><th>依據說明</th><th>補登人</th><th>補登時間</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/legacy.js"></script>
+</body>
+</html>

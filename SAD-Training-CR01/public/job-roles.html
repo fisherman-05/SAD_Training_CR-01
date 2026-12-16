@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>職務與應受訓設定｜員工教育訓練紀錄系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <!-- UI-09 job roles and required courses (HR only, CR-01) -->
+  <main>
+    <h1>職務與應受訓設定</h1>
+    <div id="msg" class="msg" hidden></div>
+    <form id="role-form" class="panel">
+      <h2 id="form-title">新增職務</h2>
+      <div class="row"><label>職務名稱<input name="name"></label></div>
+      <div class="sub-title">應受訓課程</div>
+      <div class="checks" id="course-checks"></div>
+      <div class="hint">只能勾選啟用中的初訓課程，複訓課程不會列出。完成某門課的複訓課程，就算完成這門課（在「課程」頁設定）。</div>
+      <div class="row">
+        <button type="submit">儲存</button>
+        <button type="button" class="secondary" id="reset">清除</button>
+      </div>
+    </form>
+    <table>
+      <thead>
+        <tr><th>職務名稱</th><th>應受訓課程</th><th>在職人數</th><th>狀態</th><th>操作</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/job-roles.js"></script>
+</body>
+</html>

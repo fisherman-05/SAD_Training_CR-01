@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <title>缺訓與即將到期名單｜員工教育訓練紀錄系統</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="nav"></header>
+  <!-- UI-10 gap and expiring-soon lists with CSV export (HR only, CR-01) -->
+  <main>
+    <h1>缺訓與即將到期名單</h1>
+    <div id="msg" class="msg" hidden></div>
+    <form id="filter" class="panel" novalidate>
+      <div class="row">
+        <label>檢視
+          <select name="view">
+            <option value="gap">缺訓與過期</option>
+            <option value="soon">即將到期</option>
+          </select>
+        </label>
+        <label id="days-box" hidden>天數（1 到 365）<input name="days" type="number" min="1" max="365" value="30" style="min-width: 110px;"></label>
+        <label>部門<select name="department"></select></label>
+        <label>職務<select name="job_role_id"></select></label>
+        <label>課程<select name="course_id"></select></label>
+        <button type="submit">查詢</button>
+        <button type="button" class="secondary" id="export">匯出 CSV</button>
+      </div>
+    </form>
+    <div class="summary" id="summary"></div>
+    <table>
+      <thead>
+        <tr><th>員工編號</th><th>姓名</th><th>部門</th><th>職務</th><th>課程</th><th>狀態</th>
+          <th>最近完成日</th><th>到期日</th><th>剩餘天數</th><th>已報名梯次</th></tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </main>
+  <script src="js/common.js"></script>
+  <script src="js/gaps.js"></script>
+</body>
+</html>
